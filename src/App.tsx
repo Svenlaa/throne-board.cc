@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { BOARD_CONFIG, getThroneStats } from './lib/throne'
+import ShutdownNotice from './ShutdownNotice'
 import type { FormEvent } from 'react'
 import type { BoardSlug, CreatorStats, ThroneStatsFound, ViewMode } from './lib/throne'
 
@@ -66,6 +67,8 @@ const App = () => {
   return (
     <div className="min-h-screen bg-stone-50 text-stone-900">
       <main className="mx-auto w-full max-w-6xl p-4 md:p-8">
+        <ShutdownNotice />
+
         <header className="mb-8 rounded-xl border border-pink-100 bg-white p-5 shadow-sm">
           <h1 className="inline text-3xl font-bold tracking-tight text-stone-950 md:text-4xl">
             <a className="no-underline decoration-pink-300 decoration-2 underline-offset-2 hover:underline" href="https://github.com/Svenlaa/throne-board.cc">
